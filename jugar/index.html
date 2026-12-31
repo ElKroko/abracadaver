@@ -5,18 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Abracadáver</title>
 <link rel="icon" href="data:," />
-  <script type="module" crossorigin src="./assets/index-NneqnoN4.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CYU64in4.css">
+  <script type="module" crossorigin src="./assets/index-BRuaxCGo.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CiMsfXJh.css">
 </head>
 <body>
+<!-- Mientras carga late una gota, donde después brota el logo. Va aquí para verse antes que todo lo demás. -->
+<style>
+html, body { background: #0b0508; }
+#wait { position: fixed; z-index: 9; left: 50%; top: 42%; width: 14px; height: 14px; margin: -7px; background: #b01624; border-radius: 0 50% 50% 50%; rotate: 45deg; animation: beat 1.1s infinite; }
+@keyframes beat { 0%, 45%, to { transform: scale(1); } 12% { transform: scale(1.7); } 24% { transform: scale(1.1); } 33% { transform: scale(1.45); } }
+@media (prefers-reduced-motion: reduce) { #wait { animation: none; } }
+</style>
+<div id="wait" role="status" aria-label="Cargando"></div>
 <div id="game"></div>
 <div id="hud" hidden>
-  <div id="xp" class="bar"><div id="xpfill" class="fill"></div></div>
-  <div id="status">
-    <span id="level"></span>
-    <div id="hp" class="bar"><div id="hpfill" class="fill"></div><span id="hptext"></span></div>
-    <div id="slots"><div id="spells"></div><div id="passives"></div></div>
-  </div>
   <div id="clock"><span id="clocktext">0:00</span><span id="goal"></span></div>
   <div id="boss" hidden><span id="bossname"></span><div id="bossbar" class="bar"><div id="bossfill" class="fill"></div></div></div>
   <div id="auto" hidden>Piloto automático<small id="autohint"></small><span id="pending"></span></div>
@@ -30,14 +32,21 @@
   </div>
   <button id="touchpause" type="button">Pausa</button>
   <div id="fps"></div>
-  <div id="actives"></div>
+  <div id="status">
+    <div id="slots"><div id="spells"></div><div id="passives"></div></div>
+    <div id="life">
+      <span id="level" aria-label="Nivel"></span>
+      <div id="hp" class="bar"><div id="hpfill" class="fill"></div><span id="hptext"></span></div>
+      <div id="xp" class="bar"><div id="xpfill" class="fill"></div></div>
+    </div>
+  </div>
 </div>
 <div id="announce" role="status" hidden><div id="antitle"></div><div id="antext"></div></div>
 <div id="levelup" role="dialog" aria-modal="true" aria-labelledby="lvtitle" hidden>
   <h2 id="lvtitle"></h2>
   <div id="cards"></div>
   <button id="reroll" type="button" hidden>Cambiar cartas <kbd>R</kbd></button>
-  <p>Haz clic o pulsa 1, 2, 3 · ← → y Espacio</p>
+  <p>Haz clic o pulsa su número · ← → y Espacio</p>
 </div>
 <div id="chest" role="dialog" aria-modal="true" aria-labelledby="chesttitle" hidden>
   <h2 id="chesttitle"></h2>
@@ -65,18 +74,23 @@
   <p><a href="creditos.txt" target="_blank" rel="noopener">Créditos de sonido</a></p>
 </div>
 <div id="toasts" role="status"></div>
+<div id="whisper" role="status" hidden></div>
 <div id="story" role="dialog" aria-label="Historia" hidden><div id="stage" aria-live="polite"></div><button id="storyskip" type="button">Saltar <kbd>Esc</kbd></button></div>
-<div id="panel"><h1 id="title"></h1><div id="stats"></div><div id="taken" hidden></div><p id="body"></p><div id="deeds" hidden></div><p id="go" class="go"></p>
-  <div id="pausemenu" hidden><button id="resume" type="button">Seguir <kbd>P</kbd></button><button id="quit" type="button">Salir al menú</button></div>
-  <div id="menu"><button data-tab="shop" type="button">Tienda <kbd>T</kbd> <span class="coinicon"></span><span id="wallet">0</span></button>
-    <button data-tab="pacts" type="button">Pactos <kbd>X</kbd></button><button data-tab="relics" type="button">Colección <kbd>V</kbd></button>
+<div id="panel"><h1 id="title"></h1><div id="stats"></div><div id="taken" hidden></div><p id="body"></p><div id="deeds" hidden></div><div id="news" role="status" hidden></div><div id="nextstep" hidden></div><p id="go" class="go"></p>
+  <div id="menu" hidden><button data-tab="shop" type="button">Tienda <kbd>T</kbd> <span class="coinicon"></span><span id="wallet">0</span></button>
+    <button data-tab="pacts" type="button">Pactos <kbd>X</kbd></button><button data-tab="book" type="button">El libro <kbd>U</kbd></button><button data-tab="relics" type="button">Reliquias <kbd>V</kbd></button>
+    <button data-tab="lore" type="button">Crónica <kbd>H</kbd></button><button id="creditsbtn" type="button">Créditos <kbd>K</kbd></button>
     <button id="settingsbtn" type="button">Ajustes <kbd>O</kbd></button></div></div>
+<div id="book" role="dialog" aria-label="Pausa" hidden>
+  <div id="bookmarks"><button id="markbuild" type="button">Hechizos</button><button id="marksettings" type="button">Ajustes <kbd>O</kbd></button></div>
+  <div id="folio"><section id="mypage" class="sheet"></section><section id="mybuild" class="sheet"></section></div>
+  <div id="pausemenu"><button id="resume" type="button">Seguir <kbd>Esc</kbd></button><button id="quit" type="button">Salir al menú</button><small>Si sales termina la partida, pero guardas monedas y avance.</small></div>
+</div>
 <div id="shop" role="dialog" aria-modal="true" aria-labelledby="shoptitle" hidden>
-  <h2 id="shoptitle">El más allá</h2>
+  <h2 id="shoptitle">Grimorio</h2>
   <div id="tabs" role="tablist"></div>
   <p class="money"><span class="coinicon"></span><span id="purse">0</span></p>
-  <div id="wares"></div>
-  <p id="shopnote"></p>
+  <div id="leaf"><p id="shopnote"></p><div id="wares"></div></div>
   <div id="shopbar"><button id="shopclose" type="button">Volver <kbd>Esc</kbd></button><div id="ready"></div><button id="shopplay" type="button">Jugar <kbd>J</kbd></button></div>
 </div>
 </body>

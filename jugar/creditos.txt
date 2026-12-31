@@ -1,4 +1,7 @@
-ABRACADÁVER: CRÉDITOS DE SONIDO
+ABRACADÁVER
+Desarrollado por Kroko.
+
+CRÉDITOS DE SONIDO
 
 MÚSICA
 Tema principal y motivo de Abracadáver: compuestos para el juego con scripts/partitura.py. Campanas, caja de música, piano, arpa, tambores, viento y búho vienen de earshot.
