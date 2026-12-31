@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Abracadáver</title>
 <link rel="icon" href="data:," />
-  <script type="module" crossorigin src="./assets/index-BRuaxCGo.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CiMsfXJh.css">
+  <script type="module" crossorigin src="./assets/index-CsaPCvt4.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B1UmnhUq.css">
 </head>
 <body>
 <!-- Mientras carga late una gota, donde después brota el logo. Va aquí para verse antes que todo lo demás. -->
@@ -46,7 +46,7 @@ html, body { background: #0b0508; }
   <h2 id="lvtitle"></h2>
   <div id="cards"></div>
   <button id="reroll" type="button" hidden>Cambiar cartas <kbd>R</kbd></button>
-  <p>Haz clic o pulsa su número · ← → y Espacio</p>
+  <p class="keys">Haz clic o pulsa su número · ← → y Espacio</p>
 </div>
 <div id="chest" role="dialog" aria-modal="true" aria-labelledby="chesttitle" hidden>
   <h2 id="chesttitle"></h2>
@@ -80,7 +80,8 @@ html, body { background: #0b0508; }
   <div id="menu" hidden><button data-tab="shop" type="button">Tienda <kbd>T</kbd> <span class="coinicon"></span><span id="wallet">0</span></button>
     <button data-tab="pacts" type="button">Pactos <kbd>X</kbd></button><button data-tab="book" type="button">El libro <kbd>U</kbd></button><button data-tab="relics" type="button">Reliquias <kbd>V</kbd></button>
     <button data-tab="lore" type="button">Crónica <kbd>H</kbd></button><button id="creditsbtn" type="button">Créditos <kbd>K</kbd></button>
-    <button id="settingsbtn" type="button">Ajustes <kbd>O</kbd></button></div></div>
+    <button id="settingsbtn" type="button">Ajustes <kbd>O</kbd></button></div>
+  <div id="turn" role="note"><i aria-hidden="true"></i><p>Gira el teléfono para jugar a las anchas<small>Si no gira, quítale el bloqueo de rotación.</small></p><button type="button">Girar</button></div></div>
 <div id="book" role="dialog" aria-label="Pausa" hidden>
   <div id="bookmarks"><button id="markbuild" type="button">Hechizos</button><button id="marksettings" type="button">Ajustes <kbd>O</kbd></button></div>
   <div id="folio"><section id="mypage" class="sheet"></section><section id="mybuild" class="sheet"></section></div>
