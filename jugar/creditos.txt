@@ -1,0 +1,23 @@
+ABRACADÁVER: CRÉDITOS DE SONIDO
+
+MÚSICA
+Tema principal y motivo de Abracadáver: compuestos para el juego con scripts/partitura.py. Campanas, caja de música, piano, arpa, tambores, viento y búho vienen de earshot.
+Cementerio: "Dragged Through Hellfire", de Zander Noriega. Licencia CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
+  https://opengameart.org/content/dragged-through-hellfire
+  Cambios: se usa un fragmento de 75 segundos en bucle, con el volumen ajustado y separado en batería, bajo y guitarra (con Demucs), que el juego mezcla según la partida.
+Mazmorra, Biblioteca y jefes van separadas en batería, bajo y guitarra (con Demucs).
+Mazmorra: "Heavy Dungeon", de MintoDog (CC0). https://opengameart.org/node/181405
+Biblioteca: "Heavy Battle 2", de MintoDog (CC0). https://opengameart.org/content/heavy-battle-2
+Jefes: "Heavy Boss Battle 1", de MintoDog (CC0). https://opengameart.org/content/heavy-boss-battle-1
+Pisos hondos (del 4 en adelante) y sus jefes: "Noitavaino", de Woffelson (Aeroll). Licencia CC BY (https://creativecommons.org/licenses/by/4.0/).
+  https://woffels.itch.io/metal-ost-asset-pack-noitavaino
+  Cambios: algunos bucles recortados, volumen ajustado, y el juego salta de uno a otro según la partida.
+
+EFECTOS (todos CC0, combinados y recortados)
+Kenney: https://opengameart.org/content/50-rpg-sound-effects
+rubberduck: https://opengameart.org/content/100-cc0-sfx
+rubberduck: https://opengameart.org/content/80-cc0-rpg-sfx
+rubberduck: https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+artisticdude: https://opengameart.org/content/rpg-sound-pack
+El pollo viene de earshot.
+Voces de los personajes: compuestas para el juego con scripts/voces.py, con grabaciones de earshot. El órgano y los coros se construyen en el mismo script.

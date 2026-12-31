@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Abracadáver</title>
+<link rel="icon" href="data:," />
+  <script type="module" crossorigin src="./assets/index-NneqnoN4.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CYU64in4.css">
+</head>
+<body>
+<div id="game"></div>
+<div id="hud" hidden>
+  <div id="xp" class="bar"><div id="xpfill" class="fill"></div></div>
+  <div id="status">
+    <span id="level"></span>
+    <div id="hp" class="bar"><div id="hpfill" class="fill"></div><span id="hptext"></span></div>
+    <div id="slots"><div id="spells"></div><div id="passives"></div></div>
+  </div>
+  <div id="clock"><span id="clocktext">0:00</span><span id="goal"></span></div>
+  <div id="boss" hidden><span id="bossname"></span><div id="bossbar" class="bar"><div id="bossfill" class="fill"></div></div></div>
+  <div id="auto" hidden>Piloto automático<small id="autohint"></small><span id="pending"></span></div>
+  <div id="purse2">
+  <div id="purseline"><span class="coinicon"></span><span id="coins">0</span> <small id="earned"></small></div>
+  <div id="kills"></div>
+  <div id="relicbox" hidden>
+    <button id="relicchip" type="button" tabindex="-1" aria-expanded="false" aria-controls="reliclist"></button>
+    <div id="reliclist" hidden></div>
+  </div>
+  </div>
+  <button id="touchpause" type="button">Pausa</button>
+  <div id="fps"></div>
+  <div id="actives"></div>
+</div>
+<div id="announce" role="status" hidden><div id="antitle"></div><div id="antext"></div></div>
+<div id="levelup" role="dialog" aria-modal="true" aria-labelledby="lvtitle" hidden>
+  <h2 id="lvtitle"></h2>
+  <div id="cards"></div>
+  <button id="reroll" type="button" hidden>Cambiar cartas <kbd>R</kbd></button>
+  <p>Haz clic o pulsa 1, 2, 3 · ← → y Espacio</p>
+</div>
+<div id="chest" role="dialog" aria-modal="true" aria-labelledby="chesttitle" hidden>
+  <h2 id="chesttitle"></h2>
+  <img id="chestimg" alt="" />
+  <div id="prizes"></div>
+  <p id="chestcoins" class="after"></p>
+  <p class="after">Espacio o clic para seguir</p>
+</div>
+<div id="settings" role="dialog" aria-label="Ajustes" hidden>
+  <div class="head"><b>Ajustes</b><button id="settingsclose" type="button" aria-label="Cerrar">×</button></div>
+  <h3>Partida</h3>
+  <div class="row"><span>Automático <kbd>G</kbd></span><button id="setauto" type="button" role="switch" aria-label="Automático"></button></div>
+  <div class="row"><span>Velocidad <kbd>F</kbd></span><span id="setspeed"><button type="button" data-speed="1">x1</button><button type="button" data-speed="2">x2</button><button type="button" data-speed="3">x3</button></span></div>
+  <h3>Volumen</h3>
+  <div class="volumes">
+  <label>General <input id="mastervolume" type="range" min="0" max="100" aria-label="Volumen general" /></label><span class="exact"><input id="masterexact" type="number" min="0" max="100" aria-label="Volumen general, valor exacto" />%</span>
+  <label>Música <input id="musicvolume" type="range" min="0" max="100" aria-label="Volumen música" /></label><span class="exact"><input id="musicexact" type="number" min="0" max="100" aria-label="Volumen música, valor exacto" />%</span>
+  <label>Efectos <input id="fxvolume" type="range" min="0" max="100" aria-label="Volumen efectos" /></label><span class="exact"><input id="fxexact" type="number" min="0" max="100" aria-label="Volumen efectos, valor exacto" />%</span>
+  </div>
+  <h3>Música</h3>
+  <div class="row"><span>Música <kbd>B</kbd></span><button id="setmusic" type="button" role="switch" aria-label="Música"></button></div>
+  <div id="songs"></div>
+  <button id="songadd" type="button">+ Agregar mi música</button><input id="songfile" type="file" accept="audio/*" multiple hidden />
+  <p id="songnote" role="status">MP3, OGG, WAV… Se guardan solo en este navegador.</p>
+  <p><a href="creditos.txt" target="_blank" rel="noopener">Créditos de sonido</a></p>
+</div>
+<div id="toasts" role="status"></div>
+<div id="story" role="dialog" aria-label="Historia" hidden><div id="stage" aria-live="polite"></div><button id="storyskip" type="button">Saltar <kbd>Esc</kbd></button></div>
+<div id="panel"><h1 id="title"></h1><div id="stats"></div><div id="taken" hidden></div><p id="body"></p><div id="deeds" hidden></div><p id="go" class="go"></p>
+  <div id="pausemenu" hidden><button id="resume" type="button">Seguir <kbd>P</kbd></button><button id="quit" type="button">Salir al menú</button></div>
+  <div id="menu"><button data-tab="shop" type="button">Tienda <kbd>T</kbd> <span class="coinicon"></span><span id="wallet">0</span></button>
+    <button data-tab="pacts" type="button">Pactos <kbd>X</kbd></button><button data-tab="relics" type="button">Colección <kbd>V</kbd></button>
+    <button id="settingsbtn" type="button">Ajustes <kbd>O</kbd></button></div></div>
+<div id="shop" role="dialog" aria-modal="true" aria-labelledby="shoptitle" hidden>
+  <h2 id="shoptitle">El más allá</h2>
+  <div id="tabs" role="tablist"></div>
+  <p class="money"><span class="coinicon"></span><span id="purse">0</span></p>
+  <div id="wares"></div>
+  <p id="shopnote"></p>
+  <div id="shopbar"><button id="shopclose" type="button">Volver <kbd>Esc</kbd></button><div id="ready"></div><button id="shopplay" type="button">Jugar <kbd>J</kbd></button></div>
+</div>
+</body>
+</html>
