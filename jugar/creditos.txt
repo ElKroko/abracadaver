@@ -23,5 +23,5 @@ rubberduck: https://opengameart.org/content/80-cc0-rpg-sfx
 rubberduck: https://opengameart.org/content/100-cc0-metal-and-wood-sfx
 artisticdude: https://opengameart.org/content/rpg-sound-pack
 El pollo viene de earshot.
-Narrador: voz sintética generada con Seed Audio 1.5 (Higgsfield). No es CC0.
+Narrador, personajes y jefes: voces sintéticas generadas con Seed Audio 1.5 (Higgsfield). No son CC0.
 Voces de los personajes: compuestas para el juego con scripts/voces.py, con grabaciones de earshot. El órgano y los coros se construyen en el mismo script.
